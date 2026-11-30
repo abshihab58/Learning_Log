@@ -1,0 +1,40 @@
+{% extends "learning_logs/base.html" %}
+
+{% block extra_head %}
+  {% include "registration/auth_styles.html" %}
+{% endblock extra_head %}
+
+{% block content %}
+<section class="auth-layout" aria-labelledby="auth-title">
+  <div class="auth-intro">
+    <a class="auth-brand" href="{% url 'learning_logs:index' %}">Learning Log</a>
+    <div class="auth-intro-copy">
+      <span class="auth-kicker">Make learning stick</span>
+      <h1>Build a habit of learning.</h1>
+      <p>Create your space to organize topics, save new ideas, and track your progress.</p>
+    </div>
+  </div>
+
+  <div class="auth-card">
+    <span class="auth-kicker">Get started</span>
+    <h2 id="auth-title">Create your account</h2>
+    <p class="auth-subtitle">A few details, then your learning log is ready.</p>
+
+    {% if form.errors %}
+      <div class="auth-error" role="alert">
+        Please review the highlighted fields and try again.
+      </div>
+    {% endif %}
+
+    <form action="{% url 'accounts:register' %}" method="post">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="auth-submit" name="submit" type="submit">Create account</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+    </p>
+  </div>
+</section>
+{% endblock content %}

@@ -1,22 +1,35 @@
 
 {% extends "learning_logs/base.html" %}
 
+{% block page_header %}
+  <div class="workspace-heading">
+    <span class="workspace-eyebrow">Your learning space</span>
+    <h1 id="topics-heading">Your topics</h1>
+    <p>Keep the subjects you are learning about organized in one place.</p>
+  </div>
+{% endblock page_header %}
+
 {% block content %}
+<section class="workspace-page" aria-labelledby="topics-list-heading">
+  <div class="workspace-toolbar">
+    <div>
+      <h2 id="topics-list-heading">All topics</h2>
+      <p>Choose a topic to view your notes and entries.</p>
+    </div>
+    <a class="workspace-button" href="{% url 'learning_logs:new_topic' %}">Add new topic</a>
+  </div>
 
-<p>Topics</p>
-
-<ul>
+  <ul class="topic-grid">
     {% for topic in topics %}
-        <li>
-            <a href="{% url 'learning_logs:topic' topic.id %}">
-                {{ topic.text }}
-            </a>
-        </li>
+      <li>
+        <a class="topic-card" href="{% url 'learning_logs:topic' topic.id %}">
+          <span class="topic-card-title">{{ topic.text }}</span>
+          <span class="topic-card-meta">View entries</span>
+        </a>
+      </li>
     {% empty %}
-        <li>No topics have been added yet.</li>
+      <li class="workspace-empty">No topics yet. Add a topic to start your learning log.</li>
     {% endfor %}
 </ul>
-
-<a href="{% url 'learning_logs:new_topic' %}">Add New Topic</a>
-
+</section>
 {% endblock content %}

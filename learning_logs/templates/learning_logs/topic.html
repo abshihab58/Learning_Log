@@ -1,26 +1,38 @@
 
 {% extends "learning_logs/base.html" %}
 
+{% block page_header %}
+  <div class="workspace-heading">
+    <span class="workspace-eyebrow">Topic</span>
+    <h1>{{ topic.text }}</h1>
+    <p>Your notes and progress for this subject.</p>
+  </div>
+{% endblock page_header %}
+
 {% block content %}
+<section class="workspace-page" aria-labelledby="entries-heading">
+  <div class="workspace-toolbar">
+    <div>
+      <h2 id="entries-heading">Entries</h2>
+      <p>What you have learned so far.</p>
+    </div>
+    <a class="workspace-button" href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+  </div>
 
-<p>Topic: {{ topic.text }}</p>
-
-<p>Entries:</p>
-<p>
-    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add New Entry</a>
-</p>
-
-<ul>
+  <ul class="entry-list">
     {% for entry in entries %}
-        <li>
-            <p>{{ entry.date_added|date:'M d, Y H:i' }}</p>
-            <p>{{ entry.text|linebreaks }}</p>
-            <p>
-                <a href="{% url 'learning_logs:edit_entry' entry.id %}">Edit Entry</a></p>  
-        </li>
+      <li>
+        <article class="entry-card">
+          <div class="entry-card-header">
+            <time datetime="{{ entry.date_added|date:'c' }}">{{ entry.date_added|date:'M d, Y H:i' }}</time>
+            <a class="workspace-inline-link" href="{% url 'learning_logs:edit_entry' entry.id %}">Edit entry</a>
+          </div>
+          <div class="entry-card-content">{{ entry.text|linebreaks }}</div>
+        </article>
+      </li>
     {% empty %}
-        <li>There are no entries for this topic yet.</li>
+      <li class="workspace-empty">No entries yet. Add your first note for this topic.</li>
     {% endfor %}
 </ul>
-
+</section>
 {% endblock content %}

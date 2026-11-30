@@ -1,13 +1,21 @@
 {% extends "learning_logs/base.html" %}
 
+{% block page_header %}
+  <div class="workspace-heading">
+    <span class="workspace-eyebrow">New entry</span>
+    <h1>Add to {{ topic.text }}</h1>
+    <p>Capture what you have learned and keep your progress moving.</p>
+  </div>
+{% endblock page_header %}
+
 {% block content %}
-
-    <p>Add a new entry:</p>
-
-    <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+  <section class="workspace-page">
+    <div class="workspace-form-panel">
+      <form class="workspace-form" action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
         {% csrf_token %}
         {{ form.as_div }}
-        <button name="submit">Add Entry</button>
-    </form>
-
+        <button name="submit" type="submit">Save entry</button>
+      </form>
+    </div>
+  </section>
 {% endblock content %}

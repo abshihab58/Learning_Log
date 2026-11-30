@@ -1,6 +1,57 @@
 {% extends "learning_logs/base.html" %}
 
 {% block content %}
-<p>Learning log helps you keep track of your learning,for any topic you're interested in.</p>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-copy">
+    <span class="home-eyebrow">Learning Log</span>
+    {% if user.is_authenticated %}
+      <h1 id="home-title">Welcome back, {{ user.username }}.</h1>
+      <p>Your learning space is ready. Keep your topics organized, capture new ideas, and build on what you learn every day.</p>
+      <div class="home-actions">
+        <a class="home-primary" href="{% url 'learning_logs:topics' %}">Explore your topics</a>
+        <a class="home-secondary" href="{% url 'learning_logs:new_topic' %}">Add a topic</a>
+      </div>
+    {% else %}
+      <h1 id="home-title">Turn curiosity into progress.</h1>
+      <p>Organize the subjects you care about and keep a record of what you learn along the way.</p>
+      <div class="home-actions">
+        <a class="home-primary" href="{% url 'accounts:register' %}">Get started</a>
+        <a class="home-secondary" href="{% url 'accounts:login' %}">Log in</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="home-visual" aria-hidden="true">
+    <div class="home-orbit"></div>
+    <div class="home-note-card">
+      <div class="home-note-mark">LL</div>
+      <span>Keep learning</span>
+      <h2>Ideas become progress.</h2>
+      <div class="home-note-lines">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-features" aria-label="How Learning Log helps">
+  <article class="home-feature">
+    <span class="home-feature-mark" aria-hidden="true">01</span>
+    <h2>Choose your topics</h2>
+    <p>Keep different interests and learning goals neatly organized.</p>
+  </article>
+  <article class="home-feature">
+    <span class="home-feature-mark" aria-hidden="true">02</span>
+    <h2>Capture what you learn</h2>
+    <p>Save useful notes and ideas as you make progress.</p>
+  </article>
+  <article class="home-feature">
+    <span class="home-feature-mark" aria-hidden="true">03</span>
+    <h2>Build a learning habit</h2>
+    <p>Return to your log and keep adding to what you know.</p>
+  </article>
+</section>
 {% endblock content %}
 

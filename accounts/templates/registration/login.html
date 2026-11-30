@@ -1,13 +1,40 @@
-{% extends 'learning_logs/base.html' %}
+{% extends "learning_logs/base.html" %}
+
+{% block extra_head %}
+  {% include "registration/auth_styles.html" %}
+{% endblock extra_head %}
 
 {% block content %}
-  {% if form.errors %}
-    <p>Your username and password didn't match. Please try again.</p>
-  {% endif %}
+<section class="auth-layout" aria-labelledby="auth-title">
+  <div class="auth-intro">
+    <a class="auth-brand" href="{% url 'learning_logs:index' %}">Learning Log</a>
+    <div class="auth-intro-copy">
+      <span class="auth-kicker">Make learning stick</span>
+      <h1>Your progress starts here.</h1>
+      <p>Keep your ideas, notes, and learning goals organized in one place.</p>
+    </div>
+  </div>
 
-  <form action="{% url 'accounts:login' %}" method="post">
-    {% csrf_token %}
-    {{ form.as_div }}
-    <button name="submit">Log in</button>
-  </form>
+  <div class="auth-card">
+    <span class="auth-kicker">Welcome back</span>
+    <h2 id="auth-title">Sign in</h2>
+    <p class="auth-subtitle">Enter your details to continue to your learning log.</p>
+
+    {% if form.errors %}
+      <div class="auth-error" role="alert">
+        Your username and password didn't match. Please try again.
+      </div>
+    {% endif %}
+
+    <form action="{% url 'accounts:login' %}" method="post">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="auth-submit" name="submit" type="submit">Sign in</button>
+    </form>
+
+    <p class="auth-footer">
+      New to Learning Log? <a href="{% url 'accounts:register' %}">Create an account</a>
+    </p>
+  </div>
+</section>
 {% endblock content %}
